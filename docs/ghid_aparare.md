@@ -110,7 +110,7 @@ Restul ghidului presupune noțiunile de aici. Dacă le știi pe acestea, secțiu
 - **Factorul `s`.** Cât de mult contează cele două coordonate noi când se construiește graful. Rezultatul produsului scalar nu depinde de `s`, doar forma grafului.
 - **Rescorare.** La final, candidații găsiți de index sunt recalculați cu formula completă și ordonați.
 - **Curbă de uitare.** Cât de mult mai contează o amintire după un anumit timp. În articol e o exponențială (0,995 pe oră). În psihologie, uitarea urmează mai degrabă o putere a timpului: scade repede la început, apoi foarte încet.
-- **Funcție complet monotonă, teorema lui Bernstein.** O curbă care scade, cu o pantă care se îndulcește, și așa mai departe la toate derivatele. Bernstein a arătat că orice astfel de curbă e un amestec de exponențiale. De aici vine a doua extensie: puterea din ACT-R se poate scrie aproape exact cu 8 exponențiale.
+- **Funcție complet monotonă, teorema lui Bernstein.** O curbă care scade, cu o pantă care se îndulcește, și așa mai departe la toate derivatele. Bernstein a arătat că orice astfel de curbă e un amestec de exponențiale. De aici vine extinderea la alte curbe de uitare: puterea din ACT-R se poate scrie aproape exact cu 8 exponențiale.
 - **Front Pareto.** Dintr-o mulțime de vectori, cei pe care nu îi întrece niciun alt vector la toate coordonatele deodată. Maximul unui produs scalar cu un vector cu toate componentele pozitive e mereu pe frontul Pareto, deci ajunge să te uiți la el.
 - **Recall-ul din proiect.** Ce fracțiune din top-k ales de scorul exact din articol întoarce fiecare metodă. 1 înseamnă că agentul își amintește exact ce și-ar fi amintit cu scanarea completă.
 - **Cele patru metode comparate:** scanarea exactă (referința), indexul tău, overfetch cu re-rank (LangChain, K=100) și doar relevanța (căutare vectorială simplă, fără recență și importanță).
@@ -203,7 +203,7 @@ Indexul vectorial știe doar relevanța. LangChain (`TimeWeightedVectorStoreRetr
 ### Cât de originală e ideea
 Bucățile sunt cunoscute: forward decay e din 2009, căutarea după produs scalar cu grafuri e din 2018 (Morozov și Babenko). Mai mult, identitatea însăși a fost publicată pe 1 septembrie 2026, cu șase săptămâni înaintea raportului, de Wei și colegii lor (OceanBase, Ant Group și Université Paris Cité), sub numele STR, într-un articol numit TANGO. Ei au doar similaritate plus o exponențială a momentului creării, fără importanță, fără normalizare și fără amintiri al căror timp se schimbă. Spune deschis: „am ajuns la ea independent, dar ei au publicat primii, așa că îi citez”.
 
-Ce rămâne al tău: scorul complet al agenților (importanță, normalizare min-max), memoria vie (reîmprospătare, segmente, ancore), măsurarea efectivă a cât pierde re-ranking-ul (TANGO doar afirmă că pierde), efectul asupra comportamentului agenților, bug-ul din cod și a doua extensie, cu curbele de uitare (secțiunea 6). Pentru aceasta din urmă n-am găsit nimic publicat, dar spune „din câte am găsit”, nu „sigur nimeni”.
+Ce rămâne al tău: scorul complet al agenților (importanță, normalizare min-max), memoria vie (reîmprospătare, segmente, ancore), măsurarea efectivă a cât pierde re-ranking-ul (TANGO doar afirmă că pierde), efectul asupra comportamentului agenților, bug-ul din cod și extinderea la curbele de uitare (secțiunea 6). Pentru aceasta din urmă n-am găsit nimic publicat, dar spune „din câte am găsit”, nu „sigur nimeni”.
 
 ---
 
@@ -245,7 +245,7 @@ Ce rămâne al tău: scorul complet al agenților (importanță, normalizare min
 
 ---
 
-## 6. A doua extensie: curbele de uitare
+## 6. Un pas mai departe: curbele de uitare
 
 ### Problema
 
