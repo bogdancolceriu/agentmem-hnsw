@@ -626,12 +626,9 @@ def curves_town() -> None:
             for col, ctag in zip(outcomes, ("Aware", "Recalled", "Att")):
                 m(f"Tc{btag}{stag}Re{ctag}Holm", f"{holm.get((b, sc, 'rerank100', col), 1.0):.2g}")
                 m(f"Tc{btag}{stag}Fo{ctag}Holm", f"{holm.get((b, sc, 'folded', col), 1.0):.2g}")
-        db = d[(d.burn == b) & (d.backend_key == "folded")]
-        if len(db) and btag:
-            m(f"Tc{btag}FoMs", f2(db.search_ms.mean()))
-        de = d[(d.burn == b) & (d.backend_key == "exact")]
-        if len(de) and btag:
-            m(f"Tc{btag}ExMs", f2(de.search_ms.mean()))
+        # No timing macros here: in these runs the simulation computes the exact scores first, to
+        # measure recall, and the exact store reuses them, so its timed search is only the top-k
+        # selection. Single-agent timings come from results/town.csv (TwSim*Ms).
     m("TcRuns", thin(len(d)))
     # shape of the two curves after min-max scaling over 92 days of memories (for the text)
     from agentmem import ACT_R, exponential
